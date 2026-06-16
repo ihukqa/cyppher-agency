@@ -1,0 +1,227 @@
+/* ── Replica of the ihukqa-essence-weave Header ──────────────────────────
+   Theme tokens from that project:
+   --background: white   --foreground: near-black (hsl(0 0% 9%))
+   --secondary: light gray   --muted-foreground: gray
+   --border: light gray   --primary: near-black */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.5s ease-out,
+    backdrop-filter 0.5s ease-out,
+    border-color 0.5s ease-out,
+    box-shadow 0.5s ease-out;
+}
+
+.headerScrolled {
+  background-color: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid hsl(0 0% 90%);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.nav {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+}
+.logo img {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+/* ── Desktop pill navigation ── */
+.pillNav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 4px;
+  background-color: hsl(0 0% 96% / 0.5);
+  transition: background-color 0.5s ease-out;
+}
+
+.pillLink {
+  position: relative;
+  padding: 8px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  color: hsl(0 0% 45%);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.pillLink:hover {
+  color: hsl(0 0% 9%);
+}
+.pillLinkActive {
+  background-color: #fff;
+  color: hsl(0 0% 9%);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+/* ── Desktop CTA wrapper (hide on mobile) ── */
+.ctaWrap {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ctaWrap { display: block; }
+}
+
+/* ── Desktop CTA ── */
+.cta {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: hsl(0 0% 9%);
+  color: hsl(0 0% 100%);
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.cta:hover {
+  background-color: hsl(0 0% 9% / 0.9);
+}
+
+/* ── Mobile hamburger ── */
+.burger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: hsl(0 0% 96%);
+  border: none;
+  color: hsl(0 0% 9%);
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .pillNav { display: flex; }
+  .cta { display: flex; }
+  .burger { display: none; }
+}
+
+/* ── Mobile drawer ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgb(0 0 0 / 0.5);
+  z-index: 60;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 380px;
+  background-color: #fff;
+  border-left: 1px solid hsl(0 0% 90%);
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  border-bottom: 1px solid hsl(0 0% 90%);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: hsl(0 0% 9%);
+}
+
+.drawerClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: hsl(0 0% 9%);
+  cursor: pointer;
+}
+.drawerClose:hover { background-color: hsl(0 0% 96%); }
+
+.drawerNav {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-bottom: 1px solid hsl(0 0% 90%);
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: hsl(0 0% 9%);
+  text-decoration: none;
+}
+.drawerLinkActive { color: hsl(0 0% 9%); font-weight: 600; }
+
+.drawerArrow {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.2s;
+  display: flex;
+}
+.drawerLink:hover .drawerArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.drawerFooter {
+  padding: 20px;
+  border-top: 1px solid hsl(0 0% 90%);
+}
+
+.drawerCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px 0;
+  background-color: hsl(0 0% 9%);
+  color: #fff;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}

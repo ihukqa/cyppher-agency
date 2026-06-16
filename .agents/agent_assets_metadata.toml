@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "seS5VXOfAKk6qCp_40Bc6"
+uri = "file://artifacts/cyppher/public/portfolio-1.png"
+type = "image"
+title = "Fintech dashboard interface"
+
+[[generated]]
+id = "gWrS1ZvWxVM8boEr9UiIW"
+uri = "file://artifacts/cyppher/public/portfolio-2.png"
+type = "image"
+title = "Luxury ecommerce website"
+
+[[generated]]
+id = "sUWbQYdQSNfVIm0bp0IJI"
+uri = "file://artifacts/cyppher/public/portfolio-3.png"
+type = "image"
+title = "Security vault software"
+
+[[generated]]
+id = "Z1Zvn8g3zlSZ-J_ueaKBN"
+uri = "file://artifacts/cyppher/public/portfolio-4.png"
+type = "image"
+title = "Logistics tracking app"
